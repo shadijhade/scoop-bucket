@@ -1,5 +1,5 @@
 {
-    "version": "0.18.2",
+    "version": "0.19.0",
     "description": "A fast file explorer for Windows: every folder's size, instant search across NTFS drives, and ripgrep search inside files.",
     "homepage": "https://github.com/shadijhade/glint",
     "license": "MIT",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/shadijhade/glint/releases/download/v0.18.2/Glint_0.18.2_x64-setup.exe#/dl.7z",
-            "hash": "297dff5780da8a68d09fa98accfd6cf561b639f4572434f6b51d11f02aee4971"
+            "url": "https://github.com/shadijhade/glint/releases/download/v0.19.0/Glint_0.19.0_x64-setup.exe#/dl.7z",
+            "hash": "e4412efef48905749d74f312672ec5b1941691fa873270baabbce35e12d578a7"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$TEMP\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
@@ -20,7 +20,7 @@
             "if ($cmd -eq 'uninstall' -and (Get-Service ShadUIRipgrepIndex -ErrorAction SilentlyContinue)) {",
             "    Start-Process \"$dir\\shadui-index.exe\" -ArgumentList uninstall -Verb RunAs -Wait",
             "}",
-            "# Live Portals and the remotes shown in File Explorer: no program would be left to fill their placeholders in.",
+            "# The live portals of 0.15 to 0.18 and the remotes shown in File Explorer: no program would be left to fill their placeholders in.",
             "if ($cmd -eq 'uninstall') { Start-Process \"$dir\\Glint.exe\" -ArgumentList 'portals', 'remove' -Wait }",
             "# File Explorer's 'Open in Glint', opening folders in Glint by default and Win+E (Settings > Files) run Glint through 'current'.",
             "# Uninstalling (not updating) removes them where they run this copy, puts back what folders opened with before, and",
@@ -77,7 +77,7 @@
             "        Add-Type -Namespace GlintScoop -Name Shell -MemberDefinition '[DllImport(\"shell32.dll\")] public static extern void SHChangeNotify(int eventId, uint flags, IntPtr item1, IntPtr item2);'",
             "        [GlintScoop.Shell]::SHChangeNotify(0x08000000, 0, [IntPtr]::Zero, [IntPtr]::Zero)",
             "    }",
-            "    # glint:// links (permalinks.rs), where they open this copy.",
+            "    # The handler of the glint:// links of 0.15 to 0.18 (retired.rs), where it opens this copy.",
             "    $command = $classes.OpenSubKey('glint\\shell\\open\\command')",
             "    if ($command) {",
             "        $ours = \"$($command.GetValue(''))\".StartsWith($exe, 'OrdinalIgnoreCase')",
