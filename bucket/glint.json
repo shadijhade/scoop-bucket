@@ -1,5 +1,5 @@
 {
-    "version": "0.19.0",
+    "version": "0.20.0",
     "description": "A fast file explorer for Windows: every folder's size, instant search across NTFS drives, and ripgrep search inside files.",
     "homepage": "https://github.com/shadijhade/glint",
     "license": "MIT",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/shadijhade/glint/releases/download/v0.19.0/Glint_0.19.0_x64-setup.exe#/dl.7z",
-            "hash": "e4412efef48905749d74f312672ec5b1941691fa873270baabbce35e12d578a7"
+            "url": "https://github.com/shadijhade/glint/releases/download/v0.20.0/Glint_0.20.0_x64-setup.exe#/dl.7z",
+            "hash": "5a99893bd7d047e9384b226cb89f87365aa51ece135851a3ba55339fdd99243f"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$TEMP\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
@@ -63,6 +63,13 @@
             "        $ours = \"$($command.GetValue(''))\".StartsWith($exe, 'OrdinalIgnoreCase')",
             "        $command.Close()",
             "        if ($ours) { $classes.DeleteSubKeyTree($winE); $changed = $true }",
+            "    }",
+            "    # 'explore', which apps name to have a folder shown, taken while folders open in Glint by default.",
+            "    $command = $classes.OpenSubKey('Directory\\shell\\explore\\command')",
+            "    if ($command) {",
+            "        $ours = \"$($command.GetValue(''))\".StartsWith($exe, 'OrdinalIgnoreCase')",
+            "        $command.Close()",
+            "        if ($ours) { $classes.DeleteSubKeyTree('Directory\\shell\\explore'); $changed = $true }",
             "    }",
             "    if ($changed) {",
             "        foreach ($parent in 'Directory\\Background\\shell', 'Directory\\Background', 'Directory\\shell', 'Directory', 'Drive\\shell', 'Drive') {",
