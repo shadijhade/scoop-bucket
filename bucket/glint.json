@@ -1,5 +1,5 @@
 {
-    "version": "0.24.0",
+    "version": "0.25.0",
     "description": "A fast file explorer for Windows: every folder's size, instant search across NTFS drives, and ripgrep search inside files.",
     "homepage": "https://github.com/shadijhade/glint",
     "license": "MIT",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/shadijhade/glint/releases/download/v0.24.0/Glint_0.24.0_x64-setup.exe#/dl.7z",
-            "hash": "401455db180c56e613cf34f0ee3aea8182e031f055cc63a9cef20543b4f0ce68"
+            "url": "https://github.com/shadijhade/glint/releases/download/v0.25.0/Glint_0.25.0_x64-setup.exe#/dl.7z",
+            "hash": "463db4450c46157ac53773a896800d733aa90ec5015bd6320f59e05e6ed257f2"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$TEMP\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
